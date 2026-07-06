@@ -1,17 +1,51 @@
 ---
-
+const name = "Rommel";
+const goal = "Become a full stack software engineer";
+const date = new Date();
+const time = date.toLocaleTimeString();
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Major Step On My Journey</title>
+  </head>
+  <body>
+    <h1>{name}</h1>
+    <p>{goal}</p>
+    <span>Current time: {time} Date: {date}</span>
+
+
+
+    <h2>My current stack is:</h2>
+
+    <ul>
+      <li>Astro</li>
+
+      <li>Go</li>
+
+      <li>TailwindCSS (Soon)</li>
+
+      <li>Svelte (Soon)</li>
+
+      <li>Fiber (Soon)</li>
+    </ul>
+
+    <section>
+      <h2>Learning Goals</h2>
+
+      <ol>
+        <li>Learn Astro</li>
+        <li>Learn Svelte</li>
+        <li>Learn TailwindCSS</li>
+        <li>Learn Go</li>
+        <li>Learn Go APIs</li>
+				<li>Learn Fiber</li>
+      </ol>
+    </section>
+  </body>
 </html>
