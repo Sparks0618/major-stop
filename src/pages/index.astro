@@ -1,8 +1,10 @@
 ---
-const name = "Rommel";
-const goal = "Become a full stack software engineer";
+
 const date = new Date();
 const time = date.toLocaleTimeString();
+
+import Header from "../component/Header.astro";
+import Footer from "../component/Footer.astro";
 ---
 
 <html lang="en">
@@ -15,8 +17,9 @@ const time = date.toLocaleTimeString();
     <title>Major Step On My Journey</title>
   </head>
   <body>
-    <h1>{name}</h1>
-    <p>{goal}</p>
+
+<Header />
+
     <span>Current time: {time} Date: {date}</span>
 
 
@@ -47,5 +50,8 @@ const time = date.toLocaleTimeString();
 				<li>Learn Fiber</li>
       </ol>
     </section>
+
+<Footer />
+
   </body>
 </html>
