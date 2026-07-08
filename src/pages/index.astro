@@ -1,12 +1,35 @@
 ---
+// this is an Astro component fence, which allows you to write frontmatter in your Astro files. You can use this section to import components, define variables, and more
 
-const date = new Date();
-const time = date.toLocaleTimeString();
+// importing the Header and Footer components from the components directory
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+// creating an array of my current tech stack and learning goals
+const myTechStack = ["Astro", "Go", "TailwindCSS", "Svelte", "Fiber"];
+const myLearningGoals = ["Learn Astro", "Learn Svelte", "Learn TailwindCSS", "Learn Go", "Learn Go APIs", "Learn Fiber",];
 
-import Header from "../component/Header.astro";
-import Footer from "../component/Footer.astro";
+//time and date variables
+// const time = new Date();
+// const currentTime = time.toLocaleTimeString();
+// // this is an if else statement that will display a greeting based on the current time
+// if (currentTime < "12:00:00") {
+//   var greeting = "Good Morning!";
+// } else if (currentTime < "18:00:00") {
+//   var greeting = "Good Afternoon!";
+// } else {
+//   var greeting = "Good Evening!";
+// }
+
+const hour = new Date().getHours();
+let greeting = "";
+if (hour < 12) {
+  greeting = "Good Morning!";
+} else if (hour < 18) {
+  greeting = "Good Afternoon!";
+} else {
+  greeting = "Good Evening!";
+}
 ---
-
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -18,39 +41,27 @@ import Footer from "../component/Footer.astro";
   </head>
   <body>
 
-<Header />
-
-    <span>Current time: {time} Date: {date}</span>
-
-
+<Header /> 
+    <h1>Hello, {greeting}</h1>
+    <p>Welcome to my personal website! This site is about my learning journey about web development.</p>
 
     <h2>My current stack is:</h2>
 
     <ul>
-      <li>Astro</li>
-
-      <li>Go</li>
-
-      <li>TailwindCSS (Soon)</li>
-
-      <li>Svelte (Soon)</li>
-
-      <li>Fiber (Soon)</li>
+      {myTechStack.map((list) => (
+        <li>{list}</li>
+      ))}
     </ul>
 
     <section>
       <h2>Learning Goals</h2>
 
       <ol>
-        <li>Learn Astro</li>
-        <li>Learn Svelte</li>
-        <li>Learn TailwindCSS</li>
-        <li>Learn Go</li>
-        <li>Learn Go APIs</li>
-				<li>Learn Fiber</li>
+        {myLearningGoals.map((goal) => (
+          <li>{goal}</li>
+        ))}
       </ol>
     </section>
-
 <Footer />
 
   </body>

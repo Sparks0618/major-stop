@@ -1,0 +1,28 @@
+---
+import type { toLowerCase } from "astro:schema";
+
+// this is context for the header component, which displays the current time and date, as well as the current year
+const now = new Date();
+const currentTime = now.toLocaleTimeString();
+const currentDate = now.toLocaleDateString();
+const currentYear = new Date().getFullYear();
+// this is an object that contains my profile information, this is a  map
+const myProfile = {
+  firstName: "Rommel",
+  lastName: "Arellano",
+  occupation: "Junior Full Stack Software Engineer",
+  contact: "+639977-99999",
+};
+
+---
+
+
+<header>
+  <h1>{myProfile.firstName.toUpperCase()} {myProfile.lastName.toUpperCase()}</h1>
+  <!-- call variables by name enclosed in curly braces -->
+  <p>{myProfile.occupation}</p>
+  <p>{myProfile.contact}</p>
+<!-- curly braces are for interpolating JavaScript values, you can do anything inside them -->
+  <p>Current time: {currentTime} Date: {currentDate}</p>
+    <hr />
+</header>
