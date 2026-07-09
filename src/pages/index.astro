@@ -4,22 +4,8 @@
 // importing the Header and Footer components from the components directory
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-// creating an array of my current tech stack and learning goals
-const myTechStack = ["Astro", "Go", "TailwindCSS", "Svelte", "Fiber"];
-const myLearningGoals = ["Learn Astro", "Learn Svelte", "Learn TailwindCSS", "Learn Go", "Learn Go APIs", "Learn Fiber",];
 
-//time and date variables
-// const time = new Date();
-// const currentTime = time.toLocaleTimeString();
-// // this is an if else statement that will display a greeting based on the current time
-// if (currentTime < "12:00:00") {
-//   var greeting = "Good Morning!";
-// } else if (currentTime < "18:00:00") {
-//   var greeting = "Good Afternoon!";
-// } else {
-//   var greeting = "Good Evening!";
-// }
-
+// Greatings
 const hour = new Date().getHours();
 let greeting = "";
 if (hour < 12) {
@@ -29,6 +15,31 @@ if (hour < 12) {
 } else {
   greeting = "Good Evening!";
 }
+
+// creating an array of my current tech stack and learning goals
+const TechStack = ["Astro", "Go", "TailwindCSS", "Svelte", "Fiber"];
+const LearningGoals = ["Learn Astro", "Learn Svelte", "Learn TailwindCSS", "Learn Go", "Learn Go APIs", "Learn Fiber","Docker"];
+const bookToRead = ["The Pragmatic Programmer", "Clean Code", "Atomic Habits", "Deep Work",];
+const hobbies = ["Learning Astro", "Learning Odoo", "Coding", "Gaming", "Building PC"];
+const projects = [
+  {
+    name: "Developer Journey",
+    status: "In Progress",
+    approved: true
+  },
+  {
+    name: "Budget Tracker",
+    status: "Planned",
+    approved: true,
+  },
+  {
+    name: "AutoAid Portal",
+    status: "Future",
+    approved: false,
+  }
+];
+
+
 ---
 <html lang="en">
   <head>
@@ -48,21 +59,79 @@ if (hour < 12) {
     <h2>My current stack is:</h2>
 
     <ul>
-      {myTechStack.map((list) => (
+      {TechStack.map((list) => (
         <li>{list}</li>
       ))}
     </ul>
 
     <section>
       <h2>Learning Goals</h2>
-
       <ol>
-        {myLearningGoals.map((goal) => (
+        {LearningGoals.map((goal) => (
           <li>{goal}</li>
         ))}
       </ol>
     </section>
-<Footer />
+
+<section>
+  <h2>
+    Projects
+  </h2>
+  <dl>
+    <!-- Explain each parts of this code below -->
+    {projects.map((project) => (
+      <dt>{project.name} - {project.approved ?<span>Approved</span> : <span>Waiting</span> }</dt>
+      <dd>
+        {project.status === "In Progress" ? (
+            <strong>🟢 {project.status}</strong>
+          ) : project.status === "Planned" ? (
+            <em>✅ {project.status}</em>
+          ) : project.status === "Future" ? (
+            <span>🔵 {project.status}</span>
+          ) : (
+            <span>noting</span>
+          )}
+      </dd>
+      ))
+    }
+  </dl>
+
+</section>
+
+<!--  the Template HTML -->
+<!-- <section>
+  <h2>My Projects</h2>
+  <dl>
+    {projects.map((project) =>(
+      <dt>{project.name}</dt>
+      <dd>Status:
+        {project.status ==="In Progress" && <p>In Progress 🟢</p>}
+        {project.status ==="Planned" && <p>Planned ✅</p>}
+        {project.status ==="Future" && <p>Future 🔵</p>}        
+      </dd>
+    ))}
+  </dl>
+</section> -->
+
+   <!-- Using an IIFE traditional formating -->
+<!-- <section>
+      <h2>Projects</h2>
+      <dl>
+        {projects.map((project) => (
+          <dt>{project.name}</dt>
+          <dd>Status: {(() => {
+            if (project.status == "In Progress") {
+              return <span>In Progress 🟢</span>
+            } else if (project.status == "Planned") {
+              return <span>Planned ✅ </span>
+            } else {
+              return <span>Future 🔵</span>
+            }
+          }
+          )}</dd>
+        ))}
+        </dl>
+</section> -->
 
   </body>
 </html>
