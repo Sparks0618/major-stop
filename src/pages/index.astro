@@ -1,4 +1,6 @@
 ---
+
+
 // this is an Astro component fence, which allows you to write frontmatter in your Astro files. You can use this section to import components, define variables, and more
 
 // importing the Header and Footer components from the components directory
@@ -17,8 +19,8 @@ if (hour < 12) {
 }
 
 // creating an array of my current tech stack and learning goals
-const TechStack = ["Astro", "Go", "TailwindCSS", "Svelte", "Fiber"];
-const LearningGoals = ["Learn Astro", "Learn Svelte", "Learn TailwindCSS", "Learn Go", "Learn Go APIs", "Learn Fiber","Docker"];
+const techStack = ["Astro", "Go", "TailwindCSS", "Svelte", "Fiber"];
+const learningGoals = ["Learn Astro", "Learn Svelte", "Learn TailwindCSS", "Learn Go", "Learn Go APIs", "Learn Fiber","Docker"];
 const bookToRead = ["The Pragmatic Programmer", "Clean Code", "Atomic Habits", "Deep Work",];
 const hobbies = ["Learning Astro", "Learning Odoo", "Coding", "Gaming", "Building PC"];
 const projects = [
@@ -34,12 +36,31 @@ const projects = [
   },
   {
     name: "AutoAid Portal",
-    status: "Future",
+    status: "Waiting",
     approved: false,
   }
 ];
 
-
+// function for Project Statuses using if and
+function projectStatus(status: string): string {
+if (status == "Completed"){
+      return "✅ Completed"
+} else if (status == "In Progress"){
+      return "⚒️ In Progress"
+} else if (status == "Waiting") {
+  return "🟡 Waiting"
+}
+ else {
+      return "🔵 Planned"
+}
+}
+// test basic function for bool
+function projectApproval(approved: boolean): string{
+if (approved) {
+  return "APPROVED"
+} else {
+  return "DENIED"
+}}
 ---
 <html lang="en">
   <head>
@@ -59,7 +80,7 @@ const projects = [
     <h2>My current stack is:</h2>
 
     <ul>
-      {TechStack.map((list) => (
+      {techStack.map((list) => (
         <li>{list}</li>
       ))}
     </ul>
@@ -67,7 +88,7 @@ const projects = [
     <section>
       <h2>Learning Goals</h2>
       <ol>
-        {LearningGoals.map((goal) => (
+        {learningGoals.map((goal) => (
           <li>{goal}</li>
         ))}
       </ol>
@@ -80,17 +101,10 @@ const projects = [
   <dl>
     <!-- Explain each parts of this code below -->
     {projects.map((project) => (
-      <dt>{project.name} - {project.approved ?<span>Approved</span> : <span>Waiting</span> }</dt>
+      <dt>{project.name} - {projectApproval(project.approved)}</dt>
+      // <dt>{project.name} - {project.approved ?<span>Approved</span> : <span>Waiting</span> }</dt>
       <dd>
-        {project.status === "In Progress" ? (
-            <strong>🟢 {project.status}</strong>
-          ) : project.status === "Planned" ? (
-            <em>✅ {project.status}</em>
-          ) : project.status === "Future" ? (
-            <span>🔵 {project.status}</span>
-          ) : (
-            <span>noting</span>
-          )}
+        {projectStatus(project.status)}
       </dd>
       ))
     }
@@ -132,6 +146,7 @@ const projects = [
         ))}
         </dl>
 </section> -->
+<Footer />
 
   </body>
 </html>
